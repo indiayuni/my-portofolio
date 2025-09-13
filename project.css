@@ -128,3 +128,35 @@ body.dark-mode .detail-box img {
     transform: translateY(8px);
   }
 }
+
+@media (max-width: 768px) {
+  .detail-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .detail-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .detail-box.left {
+    order: 1;
+  }
+
+  .detail-box.center {
+    order: 4;
+  }
+
+  .detail-box.right {
+    order: 5;
+  }
+
+  .back {
+    order: 6;
+    align-self: center;
+    margin-top: 20px;
+  }
+}
