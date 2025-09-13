@@ -1,0 +1,130 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #F2F0ED; 
+  color: #000;
+  margin: 0;
+  padding: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 50px;
+  color: #A28F83; 
+}
+
+.detail-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+  align-items: stretch;
+}
+
+.detail-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.detail-box img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #D9CEBF;
+}
+
+/* left column */
+.detail-box.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  text-align: left;
+}
+
+/* center column */
+.detail-box.center {
+  display: flex;
+  align-items: stretch;
+}
+.detail-box.center img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* right column */
+.detail-box.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  text-align: right;
+}
+
+.detail-box.right img {
+  align-self: flex-end;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+/* text */
+.detail-box p {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #606B72; 
+}
+
+.arrow-icon {
+  font-size: 2rem;
+  color: #A28F83;
+  animation: bounce 1.5s infinite;
+  margin: 10px 0;
+  text-align: left;
+}
+
+.back {
+  margin-top: auto;
+  left: 20px;
+  padding: 8px;   
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 50%;
+  font-weight: bold;
+  width: fit-content;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* dark mode */
+body.dark-mode {
+  background: #111;
+  color: #F2F0ED;
+}
+
+body.dark-mode h1 {
+  color: #A28F83;
+}
+
+body.dark-mode .detail-box p {
+  color: #9DACB2;
+}
+
+body.dark-mode .arrow-icon {
+  color: #F2F0ED;
+}
+
+body.dark-mode .detail-box img {
+  border: 1px solid #333;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}

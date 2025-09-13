@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indi Ayuni Lestari | Project</title>
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+</head>
+<body>
+    <h1 id="project-title">Project Title</h1>
+
+    <div class="detail-container">
+        <div class="detail-box left">
+          <img id="img1" src="" alt="Image 1">
+          <i class="bi bi-arrow-up arrow-icon"></i>
+          <p id="desc1"></p>
+        </div>
+
+        <div class="detail-box center">
+          <img id="img2" src="" alt="Image 2">
+        </div>
+
+        <div class="detail-box right">
+          <p id="desc2"></p>
+          <i class="bi bi-arrow-down arrow-icon"></i>
+          <img id="img3" src="" alt="Image 3">
+        </div>
+
+        <div class="back">
+          <a href="index.html#projects" class="btn-back"><i class="bi bi-arrow-left arrow-icon"></i></a>
+        </div>
+    </div>
+
+
+
+    <script>
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+          const params = new URLSearchParams(window.location.search);
+          const projectId = params.get("id");
+
+          const projects = {
+            1: {
+              title: "TPQ Admin System",
+              details: [
+                { img: "projects/tpq2.png", desc: "I developed this web application as a complete frontend project for managing a TPQ (Taman Pendidikan Al-Qur'an). The system includes a landing page that introduces the TPQ with information about programs, gallery, announcements, queue status, student numbers, and schedules. It also provides a registration page for new students and a queue page to display their registration progress in real time." },
+                { img: "projects/tpq.png", desc: "" }, // center tanpa deskripsi
+                { img: "projects/tpq3.png", desc: "The project also includes three separate dashboards to support different roles. The admin dashboard allows management of teacher data, student records, fee payments, and application status updates. Students have their own dashboard to view personal information and check payment history, while teachers can access their assigned students and manage attendance." },
+              ],
+            },
+            2: {
+              title: "Personal Portfolio",
+              details: [
+                { img: "projects/porto2.png", desc: "I created this personal portfolio website to showcase my work and achievements. One of the main features is the certificate section, where I display my professional certifications in a clean and organized layout. The website is fully responsive, making it accessible across different devices." },
+                { img: "projects/porto.png", desc: "" },
+                { img: "projects/porto3.png", desc: "This portfolio also highlights my projects, presented in a structured card-based layout. Each project can be viewed in more detail, giving visitors a closer look at my work. The site includes both light and dark mode options, allowing users to switch themes for a better browsing experience." },
+              ],
+            },
+            3: {
+              title: "School Website",
+              details: [
+                { img: "projects/web2.png", desc: "I built this school website using WordPress with a customized approach. While the landing page, contact page, and about section were created using an existing template, I developed a custom plugin to manage books and documents. Through this plugin, administrators can add, edit, and delete entries directly from the dashboard." },
+                { img: "projects/web.png", desc: "" },
+                { img: "projects/web3.png", desc: "The screenshot shows how the documents appear after being added through the custom plugin. Access to this section is restricted, meaning only logged-in users with teacher or admin roles can view the resources, while visitors without login credentials are not able to access them. This ensures that the document management system remains secure and role-based." },
+              ],
+            },
+          };
+
+          if (projects[projectId]) {
+            document.getElementById("project-title").textContent = projects[projectId].title;
+
+            document.getElementById("img1").src = projects[projectId].details[0].img;
+            document.getElementById("desc1").textContent = projects[projectId].details[0].desc;
+
+            document.getElementById("img2").src = projects[projectId].details[1].img;
+
+            document.getElementById("img3").src = projects[projectId].details[2].img;
+            document.getElementById("desc2").textContent = projects[projectId].details[2].desc;
+          } else {
+            document.getElementById("project-title").textContent = "Project Not Found";
+          }
+    </script>
+  </body>
+</html>
