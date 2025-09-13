@@ -365,6 +365,11 @@ body.dark-mode .header a:hover {
   color: #A28F83;
 }
 
+body.dark-mode .nav-menu {
+  background: #1A1A1A;
+  color: #F2F0ED;
+}
+
 /* hero */
 body.dark-mode .hero {
   background: #111;
